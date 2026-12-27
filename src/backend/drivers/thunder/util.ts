@@ -399,6 +399,7 @@ export class ThunderClient {
       },
     })
 
+    if (!resp.access_token) throw new Error(JSON.stringify(resp))
     this.tokenResp = resp
     this.creditKey = "" // reset credit key upon successful login
     if (this.options.onPersistToken) {
