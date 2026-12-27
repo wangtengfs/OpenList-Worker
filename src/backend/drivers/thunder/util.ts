@@ -375,6 +375,7 @@ export class ThunderClient {
         "user-agent": "android-ok-http-client/xl-acc-sdk/version-5.0.12.512000",
       },
     })
+    if (!res.sessionID) throw new Error(JSON.stringify(res))
     this.coreLoginResp = res
     return res
   }
