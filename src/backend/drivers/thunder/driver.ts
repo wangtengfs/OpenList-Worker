@@ -156,6 +156,7 @@ export class ThunderDriver implements StorageDriver {
   }
 
   async list(_virtualPath: string, physicalPath: string): Promise<FileItem[]> {
+    await this.init()
     const folderId = this.resolveFolderId(physicalPath)
     const items: FileItem[] = []
     let pageToken = ""
@@ -205,6 +206,7 @@ export class ThunderDriver implements StorageDriver {
   }
 
   async get(_virtualPath: string, physicalPath: string): Promise<FileItem> {
+    await this.init()
     const fileId = this.resolveFolderId(physicalPath)
     const url = new URL(`${FILE_API_URL}/${fileId}`)
     url.searchParams.set("space", this.addition.space || "")
