@@ -19,7 +19,7 @@
   },
   "compatibility_date": "2026-08-04",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
   "assets": {
@@ -118,7 +118,7 @@
   // ===========================================================================
   //
   // ▶ 方案 A：KV（默认启用，免费额度大、最通用）
-  //  "kv_namespaces": [{ "binding": "KV" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "0a1fde41e2d043f0bf8b2620f3ec9f4c" }],
   //
   // ▶ 方案 B：D1（关系型，可与 Go 后端共享库）
   // "d1_databases": [
