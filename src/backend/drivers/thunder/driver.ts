@@ -136,6 +136,16 @@ export class ThunderDriver implements StorageDriver {
     return !!(this.addition as ThunderExpertAddition).use_video_url
   }
 
+  protected async tryRefreshToken(refreshToken?: string): Promise<boolean> {
+    if (!refreshToken) return false
+    try {
+      const resp = await this.client.refreshToken(refreshToken)
+      return !!resp?.access_token && (await this.client.isLogin())
+    } catch {
+      return false
+    }
+  }
+
   async init(): Promise<void> {
     const username = this.addition.username || ""
     const password = this.addition.password || ""
@@ -143,7 +153,8 @@ export class ThunderDriver implements StorageDriver {
 
     if (this.identity !== identity || !(await this.client.isLogin())) {
       this.identity = identity
-      await this.client.login(username, password)
+      const refreshToken = (this.addition as { refresh_token?: string })         .refresh_token
+      if (!(await this.tryRefreshToken(refreshToken))) {         await this.client.login(username, password)       }
     }
   }
 
